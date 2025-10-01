@@ -1,0 +1,87 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+		"appdata": {
+			"scope": "shellscript",
+			"prefix": "appdata",
+			"body": [
+				"#!/bin/bash",
+				"",
+				"# Usage: ./appdata.sh <app-name>",
+				"# Example: ./appdata.sh minesweeper",
+				"",
+				"APP_NAME=\"$1\"",
+				"",
+				"if [ -z \"$APP_NAME\" ]; then",
+				"  echo \"Usage: $0 <app-name>\"",
+				"  exit 1",
+				"fi",
+				"",
+				"CONFIG_DIR=\"$HOME/.config/$APP_NAME\"",
+				"CACHE_DIR=\"$HOME/.cache/$APP_NAME\"",
+				"DATA_DIR=\"$HOME/.local/share/$APP_NAME\"",
+				"",
+				"echo \"Configuration Directory: $CONFIG_DIR\"",
+				"echo \"Cache Directory: $CACHE_DIR\"",
+				"echo \"Data Directory: $DATA_DIR\""
+			],
+			"description": "Prints the standard directories for configuration, cache, and data for a given application name."
+	},
+	"subsha": {
+			"scope": "shellscript",
+			"prefix": "subsha",
+			"body": [
+				"${1:var}=${${2:string}//${3:substring}/${4:replacement}}",
+			],
+			"description": "Prints the standard directories for configuration, cache, and data for a given application name."
+	},
+	// "len": {
+	// 		"scope": "shellscript",
+	// 		"prefix": "to",
+	// 		"body": [
+	// 			"${1:var}=\"${${2:array_or_string}[*]}\"",
+	// 		],
+	// 		"description": "Prints the standard directories for configuration, cache, and data for a given application name."
+	// }
+	"len": {
+			"scope": "shellscript",
+			"prefix": "length",
+			"body": [
+				"${1:var}=\"${#${2:array_or_string}[@]}\"",
+			],
+			"description": "Prints the standard directories for configuration, cache, and data for a given application name."
+	}
+	
+		// "Remove file extension": {
+		// 	"scope": "shellscript",
+		// 	"prefix": "rme",
+		// 	"body": [
+		// 		"#!/bin/bash",
+		// 		"path=\"$1\"",
+		// 		"ext=$2",
+		// 		"",
+		// 		"for file in $path; do",
+		// 		"	leaf=${file%.*}",
+		// 		"	echo \"$leaf\"",
+		// 		"	# mv $file \"${file%.ext}\".mine",
+		// 		"	#echo \"${file%.minesweeper}.mine\"",
+		// 		"done"
+		// 	],
+		// 	"description": "Remove file extension from filenames in a given path"
+		// }
+	
+}
